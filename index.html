@@ -38,7 +38,9 @@ section,header{position:relative;z-index:1}.in{max-width:1240px;margin:auto;padd
 nav{position:sticky;top:0;z-index:3;background:var(--k);display:flex;flex-wrap:wrap;gap:0 24px;padding:4px max(20px,4vw)}
 nav a,nav button{min-height:44px;display:inline-flex;align-items:center;text-decoration:none;font-size:16px}nav a:hover,nav button:hover{color:var(--hot)}nav button{margin-left:auto}
 .hero{max-width:1400px;margin:auto;min-height:calc(100vh - 52px);min-height:calc(100svh - 52px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 32px;padding:24px max(20px,4vw) 36px}
-.who{align-self:center}/* ad: hərflər açılışda qalxır, sonra içindən işıq axır */
+.who{align-self:center}#role{display:inline-block;min-height:1.3em;white-space:nowrap}#role::after{content:"";display:inline-block;width:.09em;height:1em;margin-left:.1em;vertical-align:-.14em;background:var(--sup);animation:caret 1s steps(1) infinite}#role.on::after{animation:none}
+@keyframes caret{50%{opacity:0}}
+/* ad: hərflər açılışda qalxır, sonra içindən işıq axır */
 .wd{display:inline-block;white-space:nowrap;clip-path:inset(-.12em -.1em -.26em)}
 .wd i{font-style:normal;display:inline-block;padding:.12em .04em .26em;margin:-.12em -.04em -.26em;color:transparent;background:linear-gradient(100deg,var(--w) 0 34%,var(--hot) 45%,var(--sup) 56%,var(--w) 67% 100%) 100% 0/300% 100%;-webkit-background-clip:text;background-clip:text;animation:rise .95s cubic-bezier(.2,.9,.2,1) calc(var(--i)*.055s) both,flow 8s ease-in-out calc(1.5s + var(--i)*.1s) infinite}
 @keyframes rise{from{transform:translateY(120%) rotate(10deg)}}
@@ -72,7 +74,7 @@ nav #xb{margin-left:auto;color:var(--hot);font-weight:600}body.full #ring{displa
 </nav>
 <main>
 <section class="hero" id="hero">
-<div class="who"><h1 aria-label="Nigar Ashurova" data-x="<h1>" data-q="  {user.name}|</h1>"><span class="wd" aria-hidden="true"><i style="--i:0">N</i><i style="--i:1">i</i><i style="--i:2">g</i><i style="--i:3">a</i><i style="--i:4">r</i></span> <span class="wd" aria-hidden="true"><i style="--i:5">A</i><i style="--i:6">s</i><i style="--i:7">h</i><i style="--i:8">u</i><i style="--i:9">r</i><i style="--i:10">o</i><i style="--i:11">v</i><i style="--i:12">a</i></span></h1><h2 data-x="<h2>" data-q="{user.role}|</h2>">Full Stack Developer</h2>
+<div class="who"><h1 aria-label="Nigar Ashurova" data-x="<h1>" data-q="  {user.name}|</h1>"><span class="wd" aria-hidden="true"><i style="--i:0">N</i><i style="--i:1">i</i><i style="--i:2">g</i><i style="--i:3">a</i><i style="--i:4">r</i></span> <span class="wd" aria-hidden="true"><i style="--i:5">A</i><i style="--i:6">s</i><i style="--i:7">h</i><i style="--i:8">u</i><i style="--i:9">r</i><i style="--i:10">o</i><i style="--i:11">v</i><i style="--i:12">a</i></span></h1><h2 aria-label="Full Stack Developer" data-x="<h2>" data-q="{user.role}|</h2>"><span id="role" aria-hidden="true">Full Stack Developer</span></h2>
 <p data-x="<p>" data-q="{user.summary}|</p>">I build web applications with Node.js, TypeScript, Next.js and React: the code underneath and the part people see.</p>
 <div class="row"><a class="btn f" href="#work" data-x="<Link>">See my experience</a><a class="btn" href="https://github.com/nigarashurova2">GitHub</a></div>
 <div id="sw" role="group" aria-label="Colour palette"></div></div>
@@ -167,6 +169,13 @@ const $=i=>document.getElementById(i),root=document.documentElement,calm=matchMe
 $('copy').onclick=async()=>{const c=$('copy'),old=c.innerHTML;if(c.dataset.busy)return;c.dataset.busy=1;
   try{await navigator.clipboard.writeText('nigarashurova4@gmail.com');c.textContent='Copied'}catch{c.textContent='Select the address to copy'}
   setTimeout(()=>{c.innerHTML=old;delete c.dataset.busy},1800)};
+
+// Peşə klaviaturada yazılır kimi: yaz, gözlə, sil, növbətini yaz
+if(!calm){const el=$('role'),words=[['Full Stack Developer',4200],['React and Next.js',1700],['Node.js and Express',1700],['Coding instructor',1700]],nap=t=>new Promise(r=>setTimeout(r,t));
+  el.textContent='';(async()=>{await nap(1300);for(let i=0;;i=(i+1)%words.length){const[w,hold]=words[i];el.classList.add('on');
+    for(let n=1;n<=w.length;n++){el.textContent=w.slice(0,n);await nap(w[n-1]===' '?150:55+Math.random()*75)}
+    el.classList.remove('on');await nap(hold);el.classList.add('on');
+    for(let n=w.length-1;n>=0;n--){el.textContent=w.slice(0,n);await nap(32)}await nap(260)}})()}
 
 // Bacarıqlar: işdə işlədilənlər düymədir, qalanları adi yazı
 const jobs=[...document.querySelectorAll('.job')];
