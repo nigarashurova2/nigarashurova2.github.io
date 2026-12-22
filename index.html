@@ -8,6 +8,10 @@
 <meta property="og:title" content="Nigar Ashurova, Full Stack Developer">
 <meta property="og:description" content="Full stack developer in Baku. Node.js, TypeScript, Next.js and React: experience, education and a mini coding lesson.">
 <meta property="og:type" content="website">
+<meta property="og:image" content="https://nigarashurova2.github.io/portfolio-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta name="twitter:card" content="summary_large_image">
 <meta property="og:url" content="https://nigarashurova2.github.io/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ff8a70'/%3E%3Ctext x='32' y='42' font-family='Georgia,serif' font-size='28' text-anchor='middle' fill='%2321152c'%3ENA%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap">
@@ -34,7 +38,12 @@ section,header{position:relative;z-index:1}.in{max-width:1240px;margin:auto;padd
 nav{position:sticky;top:0;z-index:3;background:var(--k);display:flex;flex-wrap:wrap;gap:0 24px;padding:4px max(20px,4vw)}
 nav a,nav button{min-height:44px;display:inline-flex;align-items:center;text-decoration:none;font-size:16px}nav a:hover,nav button:hover{color:var(--hot)}nav button{margin-left:auto}
 .hero{max-width:1400px;margin:auto;min-height:calc(100vh - 52px);min-height:calc(100svh - 52px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 32px;padding:24px max(20px,4vw) 36px}
-.who{align-self:center}.who h1{font-size:clamp(56px,8.6vw,138px);letter-spacing:-.025em;line-height:1.06;margin-left:-.03em}
+.who{align-self:center}/* ad: hərflər açılışda qalxır, sonra içindən işıq axır */
+.wd{display:inline-block;white-space:nowrap;clip-path:inset(-.12em -.1em -.26em)}
+.wd i{font-style:normal;display:inline-block;padding:.12em .04em .26em;margin:-.12em -.04em -.26em;color:transparent;background:linear-gradient(100deg,var(--w) 0 34%,var(--hot) 45%,var(--sup) 56%,var(--w) 67% 100%) 100% 0/300% 100%;-webkit-background-clip:text;background-clip:text;animation:rise .95s cubic-bezier(.2,.9,.2,1) calc(var(--i)*.055s) both,flow 8s ease-in-out calc(1.5s + var(--i)*.1s) infinite}
+@keyframes rise{from{transform:translateY(120%) rotate(10deg)}}
+@keyframes flow{0%{background-position:100% 0}45%,100%{background-position:0 0}}
+.who h1{font-size:clamp(56px,8.6vw,138px);letter-spacing:-.025em;line-height:1.06;margin-left:-.03em}
 .who h2{font-size:clamp(22px,2.4vw,32px);margin:26px 0 12px;color:var(--hot);font-family:"Plus Jakarta Sans",system-ui,sans-serif}.who p{font-size:19px;max-width:40ch;margin-bottom:28px;color:var(--mute)}
 
 
@@ -63,7 +72,7 @@ nav #xb{margin-left:auto;color:var(--hot);font-weight:600}body.full #ring{displa
 </nav>
 <main>
 <section class="hero" id="hero">
-<div class="who"><h1 data-x="<h1>" data-q="  {user.name}|</h1>">Nigar Ashurova</h1><h2 data-x="<h2>" data-q="{user.role}|</h2>">Full Stack Developer</h2>
+<div class="who"><h1 aria-label="Nigar Ashurova" data-x="<h1>" data-q="  {user.name}|</h1>"><span class="wd" aria-hidden="true"><i style="--i:0">N</i><i style="--i:1">i</i><i style="--i:2">g</i><i style="--i:3">a</i><i style="--i:4">r</i></span> <span class="wd" aria-hidden="true"><i style="--i:5">A</i><i style="--i:6">s</i><i style="--i:7">h</i><i style="--i:8">u</i><i style="--i:9">r</i><i style="--i:10">o</i><i style="--i:11">v</i><i style="--i:12">a</i></span></h1><h2 data-x="<h2>" data-q="{user.role}|</h2>">Full Stack Developer</h2>
 <p data-x="<p>" data-q="{user.summary}|</p>">I build web applications with Node.js, TypeScript, Next.js and React: the code underneath and the part people see.</p>
 <div class="row"><a class="btn f" href="#work" data-x="<Link>">See my experience</a><a class="btn" href="https://github.com/nigarashurova2">GitHub</a></div>
 <div id="sw" role="group" aria-label="Colour palette"></div></div>
